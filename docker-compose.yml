@@ -1,0 +1,53 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: ibms-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ibms
+      POSTGRES_PASSWORD: ibms_password
+      POSTGRES_DB: ibms
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ibms -d ibms"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      NODE_ENV: development
+      PORT: 4000
+      DATABASE_MODE: postgres
+      DATABASE_URL: postgresql://ibms:ibms_password@postgres:5432/ibms?schema=public
+      JWT_ACCESS_SECRET: replace-with-a-long-random-access-secret
+      JWT_REFRESH_SECRET: replace-with-a-long-random-refresh-secret
+      JWT_ACCESS_EXPIRES_IN: 15m
+      JWT_REFRESH_EXPIRES_IN: 7d
+      APP_ORIGIN: http://localhost:8080
+      LOG_LEVEL: info
+    ports:
+      - "4000:4000"
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      args:
+        VITE_API_URL: http://localhost:4000/api
+    depends_on:
+      - api
+    ports:
+      - "8080:80"
+
+volumes:
+  postgres-data:

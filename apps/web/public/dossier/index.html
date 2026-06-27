@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IBMS Functional & Design Dossier</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <nav class="topbar" aria-label="Dossier navigation">
+        <div class="brand">
+          <span class="brand-mark">IB</span>
+          <span>IBMS Dossier</span>
+        </div>
+        <div class="nav-links">
+          <a href="#functional">Functional</a>
+          <a href="#design">Design</a>
+          <a href="#architecture">Architecture</a>
+          <a href="#roadmap">Roadmap</a>
+        </div>
+      </nav>
+
+      <section class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Intelligent Business Management System</p>
+          <h1>Premium ERP-style platform for modern SMEs</h1>
+          <p class="lead">
+            A centralized business workspace that brings CRM, inventory, sales, invoicing,
+            accounting, employees, analytics, AI insights, notifications, and workflow automation
+            into one secure SaaS experience.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#functional">Explore modules</a>
+            <a class="button secondary" href="#design">View design system</a>
+          </div>
+        </div>
+
+        <div class="dashboard-preview" aria-label="Dashboard design preview">
+          <div class="preview-header">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <div class="preview-body">
+            <aside>
+              <div class="mini-logo"></div>
+              <div class="side-line active"></div>
+              <div class="side-line"></div>
+              <div class="side-line"></div>
+              <div class="side-line short"></div>
+            </aside>
+            <main>
+              <div class="metric-row">
+                <div class="metric-card green">
+                  <span>Revenue</span>
+                  <strong>$42.8K</strong>
+                </div>
+                <div class="metric-card blue">
+                  <span>Pipeline</span>
+                  <strong>$18.4K</strong>
+                </div>
+                <div class="metric-card amber">
+                  <span>Alerts</span>
+                  <strong>5</strong>
+                </div>
+              </div>
+              <div class="chart-panel">
+                <div class="chart-bars">
+                  <i style="height: 44%"></i>
+                  <i style="height: 66%"></i>
+                  <i style="height: 52%"></i>
+                  <i style="height: 78%"></i>
+                  <i style="height: 70%"></i>
+                  <i style="height: 88%"></i>
+                </div>
+              </div>
+              <div class="insight-card">
+                <span class="spark">AI</span>
+                <p>Reorder fast-moving hardware before next campaign.</p>
+              </div>
+            </main>
+          </div>
+        </div>
+      </section>
+    </header>
+
+    <main>
+      <section class="section" id="functional">
+        <div class="section-heading">
+          <p class="eyebrow">Functional Scope</p>
+          <h2>Business modules delivered</h2>
+          <p>
+            The system is organized around real SME workflows, with each module backed by API routes,
+            validation, database models, and responsive UI screens.
+          </p>
+        </div>
+
+        <div class="module-grid">
+          <article class="module-card">
+            <span class="icon">01</span>
+            <h3>Authentication & RBAC</h3>
+            <p>Register, login, refresh tokens, logout, email verification, password reset, Admin/Manager/Employee access.</p>
+          </article>
+          <article class="module-card">
+            <span class="icon">02</span>
+            <h3>Intelligent Dashboard</h3>
+            <p>Revenue, profit, pipeline, sales charts, inventory alerts, activity feed, employee performance, AI recommendations.</p>
+          </article>
+          <article class="module-card">
+            <span class="icon">03</span>
+            <h3>CRM</h3>
+            <p>Customer profiles, lead pipeline, customer history, contact activities, follow-up tracking, opportunity probability.</p>
+          </article>
+          <article class="module-card">
+            <span class="icon">04</span>
+            <h3>Inventory</h3>
+            <p>Products, suppliers, barcode-ready SKUs, stock movement audit trail, low-stock alerts, purchase order receiving.</p>
+          </article>
+          <article class="module-card">
+            <span class="icon">05</span>
+            <h3>Sales & Invoicing</h3>
+            <p>Orders, invoice creation, invoice-from-order flow, PDF export, payment tracking, taxes, automatic stock decrement.</p>
+          </article>
+          <article class="module-card">
+            <span class="icon">06</span>
+            <h3>Accounting</h3>
+            <p>Expense tracking, revenue ledger, transaction records, profit/loss summary, receivables and expense breakdowns.</p>
+          </article>
+          <article class="module-card">
+            <span class="icon">07</span>
+            <h3>Employees</h3>
+            <p>Employee directory, attendance, payroll runs, performance reviews, department metrics, role visibility.</p>
+          </article>
+          <article class="module-card">
+            <span class="icon">08</span>
+            <h3>AI & Automation</h3>
+            <p>Forecasting, anomaly detection, inventory demand prediction, generated insights, notification and workflow records.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section band" id="design">
+        <div class="section-heading">
+          <p class="eyebrow">UI/UX Direction</p>
+          <h2>Premium SaaS visual system</h2>
+          <p>
+            The UI follows a clean, professional dashboard pattern inspired by tools like Stripe,
+            HubSpot, Notion, and Odoo: restrained surfaces, crisp typography, focused data density,
+            and mobile-responsive layouts.
+          </p>
+        </div>
+
+        <div class="design-grid">
+          <div class="design-panel">
+            <h3>Color Tokens</h3>
+            <div class="swatches">
+              <span style="--color:#0f172a">Slate</span>
+              <span style="--color:#2563eb">Blue</span>
+              <span style="--color:#10b981">Green</span>
+              <span style="--color:#f59e0b">Amber</span>
+              <span style="--color:#ef4444">Rose</span>
+            </div>
+          </div>
+
+          <div class="design-panel">
+            <h3>Component Language</h3>
+            <div class="component-strip">
+              <button>Primary action</button>
+              <span class="badge active">ACTIVE</span>
+              <span class="badge warning">ACTION REQUIRED</span>
+            </div>
+            <p>Reusable cards, badges, forms, stat blocks, tables, sidebar navigation, and chart panels.</p>
+          </div>
+
+          <div class="design-panel wide">
+            <h3>Responsive Product Layout</h3>
+            <div class="layout-demo">
+              <div></div>
+              <div></div>
+              <div></div>
+              <div></div>
+              <div></div>
+            </div>
+            <p>Desktop uses a persistent sidebar and wide dashboards. Mobile collapses navigation while keeping forms and tables readable.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="architecture">
+        <div class="section-heading">
+          <p class="eyebrow">Technical Architecture</p>
+          <h2>Scalable modular monolith</h2>
+          <p>
+            The first release uses a modular monolith because it is easier for SMEs to deploy and operate,
+            while preserving service boundaries that can later split into independent services.
+          </p>
+        </div>
+
+        <div class="architecture">
+          <div class="flow">
+            <span>React + Tailwind</span>
+            <b></b>
+            <span>Express REST API</span>
+            <b></b>
+            <span>Prisma ORM</span>
+            <b></b>
+            <span>PostgreSQL</span>
+          </div>
+          <div class="architecture-cards">
+            <article>
+              <h3>Security</h3>
+              <p>JWT access and refresh tokens, bcrypt hashing, Helmet, CORS allow-list, rate limiting, Zod validation, RBAC.</p>
+            </article>
+            <article>
+              <h3>Database</h3>
+              <p>Normalized schema for users, roles, employees, customers, suppliers, products, orders, invoices, payments, reports, notifications, and AI history.</p>
+            </article>
+            <article>
+              <h3>AI Layer</h3>
+              <p>Deterministic insight engine today, clean integration point for OpenAI-powered summaries, reasoning, multilingual outputs, and forecasting later.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section band" id="roadmap">
+        <div class="section-heading">
+          <p class="eyebrow">Production Roadmap</p>
+          <h2>Ready to evolve into commercial SaaS</h2>
+        </div>
+
+        <div class="timeline">
+          <article>
+            <span>Phase 1</span>
+            <h3>Operational MVP</h3>
+            <p>Core modules, authentication, seed data, dashboard UI, analytics, and Docker deployment.</p>
+          </article>
+          <article>
+            <span>Phase 2</span>
+            <h3>Business Hardening</h3>
+            <p>Automated tests, audit logs, import/export, file storage, email templates, billing settings, advanced permissions.</p>
+          </article>
+          <article>
+            <span>Phase 3</span>
+            <h3>AI Expansion</h3>
+            <p>OpenAI integration, natural-language reporting, multilingual summaries, advanced anomaly detection, recommendation workflows.</p>
+          </article>
+          <article>
+            <span>Phase 4</span>
+            <h3>SaaS Scale</h3>
+            <p>Tenant plans, subscriptions, observability, queues, background jobs, mobile companion app, and cloud-native deployment.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>IBMS Functional & Design Dossier</p>
+      <a href="../README.md">Project README</a>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,37 @@
+{
+  "name": "ibms",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Intelligent Business Management System for SMEs",
+  "workspaces": [
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm:dev -w apps/api\" \"npm:dev -w apps/web\"",
+    "build": "npm run build -w apps/api && npm run build -w apps/web",
+    "lint": "npm run lint -w apps/api && npm run lint -w apps/web",
+    "typecheck": "npm run typecheck -w apps/api && npm run typecheck -w apps/web",
+    "test": "npm run test -w apps/api && npm run test -w apps/web",
+    "test:e2e": "node scripts/e2e-smoke.mjs",
+    "test:e2e:i18n": "node scripts/e2e-i18n.mjs",
+    "deploy:verify": "node scripts/verify-deployment.mjs",
+    "production:validate": "node scripts/validate-production-env.mjs",
+    "db:backup": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/db-backup.ps1",
+    "db:restore": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/db-restore.ps1",
+    "db": "npm run db:deploy -w apps/api",
+    "db:migrate": "npm run db:migrate -w apps/api",
+    "db:deploy": "npm run db:deploy -w apps/api",
+    "db:seed": "npm run db:seed -w apps/api",
+    "db:seed:demo": "npm run db:seed:demo -w apps/api",
+    "db:studio": "npm run db:studio -w apps/api",
+    "billing:sync-stripe-prices": "npm run billing:sync-stripe-prices -w apps/api",
+    "db:validate-integrity": "npm run db:validate-integrity -w apps/api",
+    "test:load-smoke": "node scripts/load-smoke.mjs",
+    "db:restore-drill": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/restore-drill.ps1"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.3",
+    "esbuild": "^0.28.1"
+  }
+}

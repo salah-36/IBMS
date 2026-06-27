@@ -1,0 +1,66 @@
+name: IBMS Production Deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: "Run remote deployment over SSH after checks"
+        required: true
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: ibms
+          POSTGRES_PASSWORD: ibms_password
+          POSTGRES_DB: ibms
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ibms -d ibms"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      NODE_ENV: test
+      DATABASE_MODE: postgres
+      DATABASE_URL: postgresql://ibms:ibms_password@localhost:5432/ibms?schema=public
+      JWT_ACCESS_SECRET: ci-access-secret-change-in-real-environments
+      JWT_REFRESH_SECRET: ci-refresh-secret-change-in-real-environments
+      APP_ORIGIN: http://localhost:5173
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run db
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: docker compose -f docker-compose.production.yml --env-file .env.production.example config
+
+  deploy:
+    needs: verify
+    if: ${{ github.event.inputs.deploy == 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Prepare SSH key
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "${{ secrets.DEPLOY_SSH_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -H "${{ secrets.DEPLOY_HOST }}" >> ~/.ssh/known_hosts
+      - name: Deploy on server
+        run: |
+          ssh "${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}" \
+            "cd '${{ secrets.DEPLOY_PATH }}' && git pull && sh scripts/deploy-production.sh"
